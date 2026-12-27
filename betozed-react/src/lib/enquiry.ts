@@ -13,6 +13,7 @@ export type Enquiry = {
 
 export type SubmissionResult = { mode: 'prepared' | 'sent' };
 export const MAX_REFERENCE_SIZE = 10 * 1024 * 1024;
+const ENQUIRY_REQUEST_TIMEOUT_MS = 90_000;
 
 export function readEnquiry(form: HTMLFormElement): Enquiry {
   const data = new FormData(form);
@@ -56,14 +57,14 @@ export async function submitEnquiry(enquiry: Enquiry, endpoint = import.meta.env
   if (enquiry.reference) body.append('reference', enquiry.reference);
 
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 20_000);
+  const timeout = window.setTimeout(() => controller.abort(), ENQUIRY_REQUEST_TIMEOUT_MS);
   try {
     const response = await fetch(endpoint, { method: 'POST', body, signal: controller.signal, headers: { Accept: 'application/json' } });
     const result = await response.json().catch(() => null) as { error?: { message?: string } } | null;
     if (!response.ok) throw new Error(result?.error?.message || 'Your enquiry could not be sent. Please try again.');
     return { mode: 'sent' };
   } catch (error) {
-    if (controller.signal.aborted) throw new Error('The request timed out. Please try again.');
+    if (controller.signal.aborted) throw new Error('The request timed out. It may still have been received, so please check before submitting again.');
     throw error;
   } finally {
     window.clearTimeout(timeout);

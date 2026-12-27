@@ -72,7 +72,7 @@ export function EnquiryForm({ interest, onInterest, submitter = submitEnquiry }:
     </fieldset>
     {error && <p className="form-error" role="alert">{error}</p>}
     {result && submittedInterest === interest && <div className="form-result" role="status" aria-live="polite">{result.mode === 'sent' ? <p>Your enquiry has been sent. Thank you for sharing your requirements.</p> : <><p>Your enquiry is ready. It has not been sent.</p><a className="text-link" href={downloadUrl} download="Betozed-Enquiry.txt">Download your enquiry<Icon name="diagonal" /></a>{fileName && <p className="result-reference">Include your selected reference separately with the downloaded enquiry.</p>}</>}</div>}
-    <button className="button button--primary submit-button" type="submit" disabled={busy}>{busy ? 'Preparing enquiry…' : 'Send enquiry'}<Icon name="arrow" /></button>
+    <button className="button button--primary submit-button" type="submit" disabled={busy}>{busy ? 'Sending enquiry…' : 'Send enquiry'}<Icon name="arrow" /></button>
     {!import.meta.env.VITE_ENQUIRY_ENDPOINT && <p className="preview-note">Preview mode: prepare and download your enquiry. No message is sent.</p>}
   </form>;
 }

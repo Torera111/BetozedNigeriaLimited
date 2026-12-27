@@ -63,7 +63,7 @@ To connect your backend, copy `.env.example` to `.env.local` and set:
 VITE_ENQUIRY_ENDPOINT=https://your-backend.example/api/enquiries
 ```
 
-Restart Vite or rebuild after changing this value. Your endpoint must accept `POST` with `multipart/form-data`, handle delivery, and return a successful HTTP status only when the request has been accepted. Cross-origin endpoints must allow the frontend origin. Field names are `name`, `company`, `email`, `phone`, `product`, `quantity`, `location`, `requirements`, `consent` and optional `reference`. The adapter is in `src/lib/enquiry.ts`. It aborts a stalled request after 20 seconds and reports HTTP failures.
+Restart Vite or rebuild after changing this value. Your endpoint must accept `POST` with `multipart/form-data`, handle delivery, and return a successful HTTP status only when the request has been accepted. Cross-origin endpoints must allow the frontend origin. Field names are `name`, `company`, `email`, `phone`, `product`, `quantity`, `location`, `requirements`, `consent` and optional `reference`. The adapter is in `src/lib/enquiry.ts`. It allows up to 90 seconds for a response so a sleeping API service has time to wake up. A timeout does not guarantee that the server did not receive the enquiry; check before resubmitting.
 
 Vite environment variables are public browser configuration. Put private credentials in the backend.
 

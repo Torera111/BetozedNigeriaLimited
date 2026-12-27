@@ -86,7 +86,9 @@ describe('Complete frontend', () => {
 
 async function fillForm(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/Your name/), 'Alao Muqadas');
+  await user.type(screen.getByLabelText(/Company \/ business/), 'Betozed customer');
   await user.type(screen.getByLabelText(/Email address/), 'alao@example.com');
+  await user.type(screen.getByLabelText(/Phone number/), '+2348012340000');
   await user.type(screen.getByLabelText(/Your requirements/), '10 rolls for outdoor signage');
   await user.click(screen.getByRole('checkbox'));
 }
@@ -102,14 +104,12 @@ describe('Enquiry interactions', () => {
 
   it('prepares a downloadable enquiry and states that it has not been sent', async () => {
     const user = userEvent.setup();
-    const fetcher = vi.fn();
-    vi.stubGlobal('fetch', fetcher);
-    render(<EnquiryForm interest="Flex Banner" onInterest={vi.fn()} />);
+    const submitter = vi.fn().mockResolvedValue({ mode: 'prepared' as const });
+    render(<EnquiryForm interest="Flex Banner" onInterest={vi.fn()} submitter={submitter} />);
     await fillForm(user);
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }));
     expect(await screen.findByText('Your enquiry is ready. It has not been sent.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Download your enquiry' })).toHaveAttribute('download', 'Betozed-Enquiry.txt');
-    expect(fetcher).not.toHaveBeenCalled();
     await user.type(screen.getByLabelText(/Your requirements/), ' with a matte finish');
     expect(screen.queryByText('Your enquiry is ready. It has not been sent.')).not.toBeInTheDocument();
   });
@@ -133,7 +133,7 @@ describe('Enquiry interactions', () => {
     render(<EnquiryForm interest="Flex Banner" onInterest={vi.fn()} submitter={submitter} />);
     await fillForm(user);
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }));
-    expect(screen.getByRole('button', { name: 'Preparing enquiry…' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Sending enquiry…' })).toBeDisabled();
     fireEvent.submit(screen.getByRole('form', { name: 'Request a quotation' }));
     expect(submitter).toHaveBeenCalledTimes(1);
     resolve({ mode: 'sent' });

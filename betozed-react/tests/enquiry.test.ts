@@ -47,9 +47,12 @@ describe('Enquiry delivery adapter', () => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', vi.fn((_url, options) => new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError'))))));
     try {
-      const request = submitEnquiry(sample, '/api/enquiries');
+      let settled = false;
+      const request = submitEnquiry(sample, '/api/enquiries').finally(() => { settled = true; });
       const rejection = expect(request).rejects.toThrow('timed out');
       await vi.advanceTimersByTimeAsync(20_000);
+      expect(settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(70_000);
       await rejection;
       expect(vi.getTimerCount()).toBe(0);
     } finally { vi.useRealTimers(); }
