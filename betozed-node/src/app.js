@@ -78,7 +78,7 @@ export function createApp({ prisma, whatsappPhoneNumber = process.env.WHATSAPP_P
   const origins = [...new Set([
     'http://localhost:4173',
     'http://localhost:5173',
-    'https://betozednig.netlify.app',
+    'https://betozed.com',
     ...(frontendOrigins || '').split(',').map((origin) => origin.trim()).filter(Boolean),
   ])];
   const upload = makeUploadMiddleware(path.resolve(uploadDirectory));

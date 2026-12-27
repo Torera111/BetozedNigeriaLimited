@@ -52,3 +52,4 @@ CREATE INDEX "enquiries_status_createdAt_idx" ON "enquiries"("status", "createdA
 
 -- CreateIndex
 CREATE INDEX "enquiries_email_idx" ON "enquiries"("email");
+ 

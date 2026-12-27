@@ -7,11 +7,13 @@ Express 5 API backed by PostgreSQL and Prisma. It exposes the product catalog an
 1. Install Node.js 20.19+ or 22.12+ and PostgreSQL.
 2. From this folder, install dependencies with `npm install`.
 3. If `.env` does not exist, copy `.env.example` to `.env`; otherwise add or update `DATABASE_URL`, `WHATSAPP_PHONE_NUMBER`, and `SALES_EMAIL` without replacing existing values. Use the WhatsApp number in international format without `+`, spaces, or punctuation.
-4. Create the local database, then run `npm run db:migrate -- --name init`.
+4. Apply the checked-in schema with `npm run db:deploy`. When changing the schema during development, use `npm run db:migrate -- --name <migration-name>`.
 5. Generate the Prisma client and load the starter catalog with `npm run db:generate` and `npm run db:seed`.
 6. Start the API with `npm run dev`. The default URL is `http://localhost:5000`.
 
 The API stores enquiry reference files under `UPLOAD_DIR` (default `uploads/`) and never serves that directory publicly. Use persistent private storage and backups for deployed environments; the local disk upload adapter is intended for development/small deployments.
+
+Before starting a deployment against a new or updated database, run `npm run db:deploy` with the deployment's `DATABASE_URL`. This applies pending checked-in migrations without creating new migration files.
 
 ## API
 
