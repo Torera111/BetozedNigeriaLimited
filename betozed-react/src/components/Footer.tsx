@@ -15,7 +15,7 @@ export default function Footer({ onFilter }: { onFilter: (filter: ProductFilter)
         <a href="mailto:sales@betozed.com">Email us</a>
         <a className="footer-address" href="https://www.google.com/maps/search/?api=1&query=No%204%2C%20Aribisala%20Street%2C%20Iyana%20Lodge%2C%20Ibadan%2C%20Behind SIMS Digital%20Nigeria" target="_blank" rel="noreferrer">
           <span>Address</span>
-          No 4, Aribisala street, Iyana Lodge, Ibadan, Nigeria.
+          No 4, Aribisala street, Iyana Lodge, Oke-ado, Ibadan, Nigeria.
         </a>
         <a href='#enquiry'>Request a quotation</a>
       </nav>

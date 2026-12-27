@@ -217,7 +217,7 @@ figcaption { color: var(--muted); font-size: 10px; line-height: 1.6; text-transf
 .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .closing-inner p { margin-top: 16px; color: #bbccd7; font-size: 16px; line-height: 1.6; }
 .closing-inner .button { flex-shrink: 0; }
-.site-footer { padding-top: 48px; padding-bottom: 28px; }
+.site-footer { padding-top: 48px; padding-bottom: 28px;  background: var(--navy); color: white;}
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; }
 .footer-brand .brand-logo { width: 160px; }
 .footer-company { margin-top: 32px; margin-bottom: 16px; font-size: 12px; line-height: 1.5; letter-spacing: .4px; text-transform: uppercase; }
@@ -225,6 +225,11 @@ figcaption { color: var(--muted); font-size: 10px; line-height: 1.6; text-transf
 .footer-links { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .footer-links h3 { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
 .footer-links a { display: flex; align-items: center; min-height: 36px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.footer-brand > p:last-child,
+.footer-links a,
+.footer-bottom p{
+  color: #bbccd7;
+}
 .footer-links a:hover { color: #bd560c; }
 .footer-links a.footer-address { flex-direction: column; align-items: flex-start; }
 .footer-address span { font-weight: 600; }
