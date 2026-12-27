@@ -14,7 +14,9 @@ export default function Hero() {
           <p className="eyebrow">Betozed Nigeria Limited</p>
           <h1 id="hero-title">The materials behind your next great print.</h1>
           <p className="hero-description">Printing materials, consumables and advertising essentials for the businesses that bring ideas to life. Find your supplies and tell us what your next project needs.</p>
-          <div className="hero-actions"><ButtonLink>Request a quotation</ButtonLink><ButtonLink variant="secondary" href="#products">Explore products</ButtonLink></div>
+          <div className="hero-actions"><ButtonLink>Request a quotation</ButtonLink><ButtonLink variant="secondary" href="#products">Explore products</ButtonLink>
+          <a href="tel: +2348033270626"> Call us +2348033270626</a>
+          </div>
           <p className="hero-note"><Icon name="clipboard" /><span>Share your material, quantity and application for a tailored quote.</span></p>
         </div>
         <figure className="hero-figure"><img className="hero-image" src="/images/hero-printer.webp" alt="Large-format printer producing colourful graphics in a print workshop" width="391" height="268" fetchPriority="high" /><figcaption><span>From material to finished impact</span><span className="caption-rule" /></figcaption></figure>
