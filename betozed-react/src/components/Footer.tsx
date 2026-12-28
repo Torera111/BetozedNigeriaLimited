@@ -44,7 +44,7 @@ export default function Footer({ onFilter }: { onFilter: (filter: ProductFilter)
           </svg>
           betozedlimited@gmail.com
         </a>
-        <a className="footer-address" href="https://www.google.com/maps/search/?api=1&query=No%204%2C%20Aribisala%20Street%2C%20Iyana%20Lodge%2C%20Ibadan%2C%20Behind SIMS Digital%20Nigeria" target="_blank" rel="noreferrer">
+        <a className="footer-address footer-address-text" href="https://www.google.com/maps/search/?api=1&query=No%204%2C%20Aribisala%20Street%2C%20Iyana%20Lodge%2C%20Ibadan%2C%20Behind SIMS Digital%20Nigeria" target="_blank" rel="noreferrer">
         <svg
           aria-hidden="true"
           width="18"
@@ -53,9 +53,8 @@ export default function Footer({ onFilter }: { onFilter: (filter: ProductFilter)
           fill="currentColor"
           style={{ flexShrink: 0 }}
         ><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
-          <span className="footer-address-text">
+          
           <strong>Address:</strong> No 4, Aribisala street, Iyana Lodge, Oke-ado, Ibadan, Nigeria.
-        </span>
         </a>
         <a href='#enquiry'>Request a quotation</a>
       </nav>
