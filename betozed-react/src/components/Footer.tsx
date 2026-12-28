@@ -53,8 +53,9 @@ export default function Footer({ onFilter }: { onFilter: (filter: ProductFilter)
           fill="currentColor"
           style={{ flexShrink: 0 }}
         ><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
-          Address:
-          No 4, Aribisala street, Iyana Lodge, Oke-ado, Ibadan, Nigeria.
+          <span className="footer-address-text">
+          <strong>Address:</strong> No 4, Aribisala street, Iyana Lodge, Oke-ado, Ibadan, Nigeria.
+        </span>
         </a>
         <a href='#enquiry'>Request a quotation</a>
       </nav>
