@@ -15,7 +15,11 @@ export default function Hero() {
           <h1 id="hero-title">The materials behind your next great print.</h1>
           <p className="hero-description">Printing materials, consumables and advertising essentials for the businesses that bring ideas to life. Find your supplies and tell us what your next project needs.</p>
           <div className="hero-actions"><ButtonLink>Request a quotation</ButtonLink><ButtonLink variant="secondary" href="#products">Explore products</ButtonLink>
-          <a href="tel: +2348033270626"> Call us +2348033270626</a>
+          <a className="hero-phone" href="tel:+2348033270626"><Icon name="phone" /><span>Call us +234 803 327 0626</span></a>
+          <a className="hero-phone" href="https://wa.me/2348086150336" target="_blank" rel="noreferrer">
+            <Icon name="whatsapp" />
+            <span>WhatsApp +234 808 615 0336</span>
+          </a>
           </div>
           <p className="hero-note"><Icon name="clipboard" /><span>Share your material, quantity and application for a tailored quote.</span></p>
         </div>

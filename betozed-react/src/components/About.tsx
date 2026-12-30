@@ -7,8 +7,8 @@ export default function About() {
     <div className="about-copy"><SectionHeading eyebrow="About Betozed Nigeria Limited" title="A practical supply partner for print businesses." />
     <p className="about-company">Betozed Nigeria Limited</p>
     <p className="company-registration">RC: 1476823</p>
-      <p>Betozed Nigeria Limited specialises in the sales of printing materials, printing consumables and advertising materials. Our focus is the supplies behind professional print production and visual communication.</p>
-      <p>From selecting materials for a new application to planning a repeat purchase, start with your requirements. Tell us what you are producing and what matters to your business.</p>
+      <p>Betozed Nigeria Limited specialises in the importation, distribution and sale of printing materials, printing consumables and advertising materials. Our focus is the supplies behind professional print production and visual communication.</p>
+      <p>Selecting materials for a new application to planning a repeat purchase, start with your requirements. Tell us what you are producing and what matters to your business.</p>
       <CheckList items={aboutChecklist} />
     </div>
   </div></section>;
